@@ -1,0 +1,30 @@
+{
+  "name": "codexclaw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "System-wide Telegram remote runtime for local Codex.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --watch --experimental-strip-types src/index.ts",
+    "start": "node dist/src/index.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:integration": "npm run test",
+    "test:e2e": "node scripts/app-server-smoke.mjs",
+    "protocol:generate": "node scripts/generate-protocol.mjs",
+    "doctor": "node dist/src/index.js doctor",
+    "install-agent": "node dist/src/index.js install-agent",
+    "uninstall-agent": "node dist/src/index.js uninstall-agent",
+    "agent:start": "node dist/src/index.js agent start",
+    "agent:stop": "node dist/src/index.js agent stop",
+    "agent:restart": "node dist/src/index.js agent restart",
+    "agent:status": "node dist/src/index.js agent status"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.4.0"
+  }
+}
